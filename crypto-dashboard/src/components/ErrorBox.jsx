@@ -1,0 +1,1 @@
+export default ({ msg }) => <p style={{ color: "red" }}>{msg}</p>

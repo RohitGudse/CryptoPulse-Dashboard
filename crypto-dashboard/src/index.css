@@ -1,0 +1,360 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  background: #0d1117;
+  color: #e6edf3;
+  transition: 0.3s;
+}
+
+.dark {
+  background: #020409;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00c6ff, #0072ff);
+  border-radius: 10px;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.flex {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.space-between {
+  justify-content: space-between;
+}
+
+/* =========================
+   HEADER
+========================= */
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.card {
+  background: #161b22;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid #30363d;
+  transition: 0.25s;
+  box-shadow: 0 0 0 transparent;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #00c6ff;
+  box-shadow: 0 10px 25px rgba(0, 198, 255, 0.15);
+}
+
+.card h3 {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.card p {
+  color: #9da7b3;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button.primary {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  color: white;
+}
+
+button.sell {
+  background: #ff4d4d;
+  color: white;
+}
+
+button.buy {
+  background: #00d084;
+  color: white;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid #30363d;
+  color: #e6edf3;
+}
+
+/* =========================
+   INPUT
+========================= */
+input,
+select {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+  transition: 0.25s;
+}
+
+input:focus,
+select:focus {
+  border-color: #00c6ff;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+}
+
+/* =========================
+   PRICE LIST
+========================= */
+.price-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+/* =========================
+   WATCHLIST
+========================= */
+.watchlist {
+  background: #11161d;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+.watch-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #222;
+}
+
+.watch-item:last-child {
+  border-bottom: none;
+}
+
+.watch-item:hover {
+  background: #1a222c;
+}
+
+/* =========================
+   BADGES
+========================= */
+.badge-green {
+  color: #00d084;
+}
+
+.badge-red {
+  color: #ff4d4d;
+}
+
+/* =========================
+   TOAST
+========================= */
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #161b22;
+  border: 1px solid #00c6ff;
+  padding: 15px 20px;
+  border-radius: 12px;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* =========================
+   TABLE
+========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: #161b22;
+}
+
+tr:nth-child(even) {
+  background: #11161d;
+}
+
+tr:hover {
+  background: #1a222c;
+}
+
+/* =========================
+   STATUS
+========================= */
+.status {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.online {
+  background: rgba(0, 208, 132, 0.2);
+  color: #00d084;
+}
+
+.offline {
+  background: rgba(255, 77, 77, 0.2);
+  color: #ff4d4d;
+}
+
+/* =========================
+   SKELETON LOADER
+========================= */
+.skeleton {
+  height: 80px;
+  border-radius: 14px;
+  background: linear-gradient(90deg,
+      #161b22 25%,
+      #1f2733 37%,
+      #161b22 63%);
+  background-size: 400% 100%;
+  animation: loading 1.2s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #6b7685;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+.fade-in {
+  animation: fade 0.5s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+/* =========================
+   CHART WRAPPER
+========================= */
+.chart-container {
+  background: #161b22;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

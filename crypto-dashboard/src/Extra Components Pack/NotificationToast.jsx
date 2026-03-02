@@ -1,0 +1,4 @@
+export default function NotificationToast({ msg }) {
+    if (!msg) return null;
+    return <div className="toast">{msg}</div>;
+}
